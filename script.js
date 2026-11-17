@@ -360,7 +360,7 @@ function monthHtml(lag, year, month, today, state) {
 }
 
 // Alla månader i perioden. Månader som har passerat hamnar bakom "Visa tidigare månader".
-function monthsHtml(lag, today, earlierOpen) {
+function monthsHtml(lag, today) {
   const first = dayOf(WEEKS[0][0], 0);
   const last = dayOf(WEEKS[WEEKS.length - 1][0], 6);
   const state = { boundaryShown: false };
@@ -377,8 +377,7 @@ function monthsHtml(lag, today, earlierOpen) {
     if (month > 11) { month = 0; year++; }
   }
 
-  return (earlier ? '<details class="earlier"' + (earlierOpen ? ' open' : '') +
-                    '><summary>Visa tidigare månader</summary>' + earlier + '</details>' : '') +
+  return (earlier ? '<details class="earlier"><summary>Visa tidigare månader</summary>' + earlier + '</details>' : '') +
          upcoming;
 }
 
@@ -440,11 +439,7 @@ function render() {
   const weeks = weeksHtml(lag, today);
   document.getElementById("weeks").innerHTML = weeks;
   document.getElementById("weeks").hidden = !weeks;
-  const months = document.getElementById("months");
-  const earlierOpen = Boolean(months.querySelector(".earlier[open]"));
-  months.innerHTML = monthsHtml(lag, today, earlierOpen);
-  const earlierLink = document.getElementById("jump-earlier");
-  if (earlierLink) earlierLink.hidden = today <= WEEKS[0][0];
+  document.getElementById("months").innerHTML = monthsHtml(lag, today);
   document.getElementById("free").innerHTML = freeWeeksHtml(lag, today);
   document.getElementById("freeh").textContent = "Hela veckor lediga för lag " + lag;
 
@@ -498,21 +493,17 @@ function refresh() {
 // Genvägar under lagväljaren
 // ---------------------------------------------------------------------------
 
-// Rullar till genvägens mål och behåller lagets adress, exempelvis #lag3.
+// Rullar till genvägens mål utan att adressen ändras. Annars hamnar #passen
+// eller #kalender i adressen: sidan öppnas längst ner efter en omladdning,
+// och #lag3 försvinner. Utan skript fungerar länkarna som vanliga ankarlänkar.
 function jump(event) {
   // Ctrl- eller cmd-klick och mittenklick ska fortfarande öppna en ny flik.
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  let target = document.getElementById(event.currentTarget.hash.slice(1));
+  const target = document.getElementById(event.currentTarget.hash.slice(1));
   if (!target) return;
   event.preventDefault();
-  if (target.id === "months") {
-    const earlier = target.querySelector(".earlier");
-    if (earlier) earlier.open = true;
-    // I schemats första månad ligger de tidigare dagarna i den vanliga tabellen.
-    target = target.querySelector(".month h2") || target;
-  }
-  // Flytta fokus så att skärmläsare och tangentbord fortsätter från målet.
-  // tabindex -1 gör det fokuserbart utan att det hamnar i tabbordningen.
+  // Fokus flyttas till kortet, så att skärmläsare och tangentbord fortsätter
+  // därifrån. tabindex -1 gör kortet fokuserbart utan att det hamnar i tabbordningen.
   target.setAttribute("tabindex", "-1");
   target.focus({ preventScroll: true });
   // Mjuk rullning eller inte bestäms av scroll-behavior i style.css, som är

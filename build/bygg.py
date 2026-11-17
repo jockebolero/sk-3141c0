@@ -166,9 +166,9 @@ BODY = """\
 <!-- Visas när man har valt lag. Innehållet fylls av script.js. -->
 <main id="schema" hidden>
 
-  <!-- Kalenderlänken finns bara när kalenderkortet finns, se JUMP_CALENDAR. -->
+  <!-- Genvägar för den som letar efter förklaringen eller kalendern.
+       Kalenderlänken finns bara när kalenderkortet finns, se JUMP_CALENDAR. -->
   <nav class="jump" aria-label="Genvägar">
-    <a id="jump-earlier" href="#months" hidden>Tidigare pass</a>
     <a href="#passen">Vad betyder passen?</a>__JUMPCALENDAR__
   </nav>
 

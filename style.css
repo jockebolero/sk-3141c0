@@ -254,8 +254,7 @@ footer a:focus-visible,
 }
 /* Målen för genvägarna hamnar en bit under skärmens överkant */
 #passen,
-#kalender,
-#months h2 {
+#kalender {
   scroll-margin-top: 12px;
 }
 
