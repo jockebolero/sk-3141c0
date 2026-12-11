@@ -83,7 +83,7 @@ const RED = {
 };
 
 // Sista dagen som är bekräftad. Veckor efter den är preliminära. Tom = allt bekräftat.
-const CONFIRMED = "2026-12-27";
+const CONFIRMED = "";
 
 // Adress till kalenderfilen, där {n} byts mot lagnumret. Tom i förhandsvisningen.
 const CAL = "skiftlag{n}.ics";

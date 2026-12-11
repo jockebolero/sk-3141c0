@@ -35,10 +35,9 @@ UT = os.path.join(HERE, "ut")     # förhandsvisningen, följer inte med till Gi
 START = dt.date(2026, 10, 5)   # måndag vecka 41, första hela veckan i 5-skiftet
 END = dt.date(2027, 6, 27)     # söndag vecka 25, midsommarveckan
 
-# Sista dagen som är avläst från utdelade schemablad. Veckor efter den är
-# uträknade på cykeln och märks som preliminära på sidan.
-# Sätt till None om hela perioden är bekräftad.
-CONFIRMED = dt.date(2026, 12, 27)
+# Sista söndagen som följer beslutad skiftcykel. Behåll gränsen när END
+# flyttas fram så att nya veckor märks som preliminära tills de stämts av.
+CONFIRMED = dt.date(2027, 6, 27)
 
 # Veckotyperna som upprepas i ordningen A, B, C, D, E.
 # Pass måndag till söndag, tom sträng = ledig.
@@ -371,14 +370,13 @@ def buttons_html():
 
 def footer_html():
     """Texten i sidfoten: vilken period schemat gäller och hur mycket som är bekräftat."""
-    period = f"<p>Schemat gäller {long_date(START)} – {long_date(END)}. Storhelger körs som vanligt.</p>"
+    period = (f"<p>Schemat gäller {long_date(START)}–{long_date(END)} "
+              "och följer den ordinarie femveckorscykeln.</p>")
     if CONFIRMED is None or CONFIRMED >= END:
-        return period + "\n<p>Avläst från utdelade schemablad.</p>"
+        return period + "\n<p>Schemat uppdateras när sommarens semesterperiod är fastställd.</p>"
     return (
         period + "\n"
-        f"<p>Avläst från utdelade schemablad till och med {long_date(CONFIRMED)}. "
-        "Därefter uträknat på cykeln och märkt som preliminärt. "
-        "Stäm av mot nya blad när de kommer.</p>"
+        f"<p>Pass efter {long_date(CONFIRMED)} är preliminära.</p>"
     )
 
 
@@ -484,7 +482,7 @@ def build_calendar(lag, weeks):
             full_hour = dt.datetime.combine(monday + dt.timedelta(days=i), dt.time(hour, 0))
             start = full_hour - dt.timedelta(minutes=5)   # överlämning
             end = full_hour + dt.timedelta(hours=length)
-            # Märk uträknade pass även i kalendern, utan att ändra deras UID.
+            # Märk preliminära pass även i kalendern, utan att ändra deras UID.
             preliminary = bool(CONFIRMED and start.date() > CONFIRMED)
             note = " · Preliminärt" if preliminary else ""
             lines += [

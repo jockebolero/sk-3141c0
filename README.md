@@ -38,8 +38,9 @@ Rotationen, tiderna och de röda dagarna står överst i `build/bygg.py`, under 
 
 Skriptet behöver bara Python 3, inga extra paket.
 
-När nya schemablad har kommit: flytta fram `CONFIRMED` till sista dagen som är avläst
-från bladen. Veckor efter den dagen märks som preliminära på sidan.
+Ange den sista avstämda söndagen i `CONFIRMED`. Vid förlängning av `END`
+märks senare veckor som preliminära tills underlaget för dem är klart.
+Uppdatera semestertexten i `footer_html` när semesterperioden är fastställd.
 
 ## Ändra utseende eller beteende
 
@@ -86,7 +87,7 @@ Google Kalender (Android) förstår inte sådana länkar, så den knappen går t
 `calendar.google.com/calendar/r?cid=` med kalenderns adress. På Android hamnar
 Google-knappen först. Under knapparna finns adressen med en kopieringsknapp och hur man
 lägger in den för hand, om knapparna inte fungerar.
-Uträknade pass märks som preliminära i nästa-pass-kortet, veckoremsorna och kalenderfilerna.
+Pass efter `CONFIRMED` märks som preliminära i nästa-pass-kortet, veckoremsorna och kalenderfilerna.
 
 Varje pass har ett fast id i kalenderfilen. Ändra inte hur id:t byggs upp i `bygg.py`,
 då blir det dubbletter hos dem som redan har lagt in passen.
@@ -108,8 +109,9 @@ Sidan är till för kollegorna och ber sökmotorer att inte visa den (`NOINDEX` 
 
 ## Varifrån datan kommer
 
-Avläst från utdelade schemablad till och med 27 december 2026. Därefter uträknat på
-femveckorscykeln. Stäm av mot nya blad när de kommer.
+Schemat är avläst från utdelade schemablad till och med 27 december 2026.
+Därefter används den ordinarie femveckorscykeln till och med 27 juni 2027.
+Det är schemats slutdatum. Semesterns startvecka är ännu öppen.
 
 ## Historik
 
